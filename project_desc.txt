@@ -1,0 +1,103 @@
+                                Professor Assistant Version 1.0
+                                           Created by:
+                                    Lamichhane manika (2501569)
+                                    Neupane Sumi (2501576)
+                                    Timalsina Bijay (2501606)
+                                    Gaire Sushil (2501551)
+
+
+
+
+# Hierarchy Chart
+ Professor Assistant (Project)
+├── greeting.py (Main Program & User Flow)
+│   ├── get_name()
+│   ├── greet_professor(name)
+│   ├── ask_yes_no(question)
+│   ├── First Loop: Confirm exam creation ("yes" breaks; "no" loops with message)
+│   └── Main Exam Loop (Repeats if user wants another exam)
+│       ├── Prompt for bank_path ──▶ exam_builder.load_question_bank(bank_path)
+│       ├── Count available pairs  ──▶ exam_builder.count_items(pairs)
+│       ├── Inner Loop: Validate count (1 .. total_pairs)
+│       ├── Prompt for output_file
+│       ├── Pick random pairs    ──▶ exam_builder.select_random_pairs(pairs, count)
+│       ├── Save exam file         ──▶ exam_builder.save_exam(output_file, selected)
+│       └── Ask to create another (ask_yes_no) -> exit if "no"
+│
+└── exam_builder.py (Core Exam Logic Module)
+    ├── count_items(items)
+    ├── load_question_bank(file_path)
+    ├── select_random_pairs(pairs, count)
+    │   └── calls count_items(pairs) & random.randint()
+    └── save_exam(file_path, pairs)
+
+# Pseudocode
+--- exam_builder ---
+FUNCTION count_items(items):
+    SET total = 0
+    FOR EACH item IN items:
+        ADD 1 TO total
+    RETURN total
+
+FUNCTION load_question_bank(file_path):
+    OPEN file_path, READ non-empty lines, and GROUP every 2 lines into a (question, answer) pair
+    RETURN pairs
+
+FUNCTION select_random_pairs(pairs, count):
+    PICK unique random (question, answer) pairs until we have 'count' pairs
+    RETURN selected
+
+FUNCTION save_exam(file_path, pairs):
+    OPEN file_path, WRITE each question and answer, and CLOSE file
+
+--- greeting (Main Program) ---
+START
+    GET professor's name and GREET them
+
+    LOOP until professor says "yes":
+        IF "no", PRINT message and ASK again
+
+    LOOP to create exams:
+        ASK for bank_path and LOAD pairs
+        COUNT total_pairs
+
+        LOOP until count is between 1 and total_pairs:
+            IF invalid, PRINT message and ASK again
+
+        ASK for output_file
+        PICK random pairs and SAVE exam
+        PRINT success message
+
+        ASK if they want another exam
+        IF "no", SAY goodbye and STOP
+END
+
+# IPO Chart
+
+                             INPUT                                
+  • Professor's name                                               
+  • Yes/No responses (start exam, create another exam)             
+  • Question bank file path (e.g., question_bank.txt)             
+  • Desired number of question-answer pairs (count)                
+  • Output file path (e.g., exam.txt)                              
+
+                                  |
+                                  v
+
+                              PROCESS                              
+  • Greet the professor and validate Yes/No answers in loops         
+  • Read file lines, remove blank/newline characters, and pair up   
+    each question with its answer                                  
+  • Count total available pairs using a loop (without len())       
+ • Check that count is between 1 and total_pairs (loop if invalid) 
+  • Pick unique random pairs using random.randint() without repeats  
+  • Repeat exam creation if the professor answers "Yes"             
+
+                                  | 
+                                  v
+
+                              OUTPUT                               
+  • Welcome, greeting, and confirmation messages in the terminal   
+  • Warning/retry prompts for invalid Yes/No or out-of-range count  
+  • Saved exam text file containing selected question-answer pairs 
+  • Goodbye message when the professor chooses to stop             
